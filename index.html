@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi novia</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-color: #fff0f3;
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden; /* Evita que salgan barras de scroll cuando el botón se mueva */
+        }
+
+        h1 {
+            color: #ff4d6d;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        #btnSi {
+            padding: 15px 40px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            background-color: #ff4d6d;
+            color: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+
+        #btnSi:hover {
+            transform: scale(1.1);
+        }
+
+        #btnNo {
+            padding: 15px 40px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            background-color: #adb5bd;
+            color: white;
+            position: absolute; /* Esto permite que se mueva libremente */
+            transition: 0.1s; /* Un poco de transición para que el salto no sea instantáneo */
+            left: 55%; /* Posición inicial al lado del botón SI */
+            top: 55%;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>¿Quieres ser mi San Valentín? ❤️</h1>
+
+    <button id="btnSi">¡SÍ!</button>
+    <button id="btnNo">No</button>
+
+    <script>
+        const btnSi = document.getElementById('btnSi');
+        const btnNo = document.getElementById('btnNo');
+
+        function moverBotonNo() {
+            // Generar posiciones aleatorias basadas en el tamaño de la ventana
+            const x = Math.random() * (window.innerWidth - btnNo.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btnNo.offsetHeight);
+            
+            btnNo.style.left = `${x}px`;
+            btnNo.style.top = `${y}px`;
+        }
+
+        // Se mueve cuando el ratón entra (PC)
+        btnNo.addEventListener('mouseenter', moverBotonNo);
+        
+        // Se mueve cuando se intenta tocar (Móvil)
+        btnNo.addEventListener('touchstart', (e) => {
+            e.preventDefault(); // Evita que el clic se ejecute
+            moverBotonNo();
+        });
+
+        btnSi.addEventListener('click', () => {
+            confetti({
+                particleCount: 200,
+                spread: 100,
+                origin: { y: 0.6 },
+                colors: ['#ff4d6d', '#ff85a1', '#ffffff']
+            });
+
+            setTimeout(() => {
+                alert('¡Sabía que dirías que sí! ❤️ Te amo mucho mi macapaca linda .');
+            }, 500);
+        });
+    </script>
+</body>
+</html>
